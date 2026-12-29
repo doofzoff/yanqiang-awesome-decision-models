@@ -71,6 +71,9 @@ GitHub 上现有的决策类列表往往只聚焦单一技术分支。本仓库�
 |---|---|---|---|
 | **TypeSafe AI Jev** | `托管 API` | 开创 System One 范式与 `/v1/systemone` 协议（`Noul` / `Choice` / `Score`），专注低延迟非自回归概率决策。 | [typesafe.ai](https://typesafe.ai) |
 | **Kev** | `开源权重` `Apache-2.0` | 基于 Qwen 基座构建的开源决策模型家族，自带兼容 `/v1/systemone` 的本地推理服务端，支持私有部署与微调。 | [jaredpalmer/kev](https://github.com/jaredpalmer/kev) |
+| **Mapika Decider** | `开源权重` `多模态` | 2B–31B（含视觉版）非自回归开源决策模型家族，沿用 `Choice` / `Score` / `Noul` 三原语单次前向输出校准概率，支持 CUDA、MPS 与 CPU。 | [Mapika/decider](https://github.com/Mapika/decider) |
+| **imajev** | `开源权重` `多模态` | 2B / 4B / 9B 开放多模态决策模型，读取照片、业务记录与文本并带显式不确定拒答以便转人工复核（`imajev-4b` 在 JevBench v1.4.2.2 91 个模型中排名第一）。 | [mohit67890/imajev](https://github.com/mohit67890/imajev) |
+| **SonicDecision** | `开源权重` `JEPA` | 63.5–327.3 MiB 超紧凑多语言 System-1 决策路由模型家族（Nano/Pro/Ultra，Pure-JEPA 架构，A100 上 Nano P50 延迟 9.35 ms），支持置信度不足升级 System-2 并提供 5 语言 SDK。 | [agentex-ai/SonicDecision](https://github.com/agentex-ai/SonicDecision) |
 | **GLiDE** | `开源权重` `论文` | 0.4B–27B Qwen 混合架构决策模型，移除全注意力层因果掩码实现上下文-问题-选项双向交互，并由推理教师模型蒸馏训练。 | [arXiv:2611.26509](https://arxiv.org/abs/2611.26509) |
 | **LEV** | `开源权重` `论文` | 循环决策模型（"快慢结合思考"），在不生成文本的前提下按问题难度动态循环 Transformer 层数。 | [arXiv:2610.20951](https://arxiv.org/abs/2610.20951) |
 | **SII-Decision (InnerJev)** | `开源权重` `论文` | 4B / 27B 中英双语决策模型，采用 Reasoning-to-Readout 自蒸馏训练，随 JEVal 基准一同发布。 | [arXiv:2610.03935](https://arxiv.org/abs/2610.03935) |
@@ -213,9 +216,11 @@ GitHub 上现有的决策类列表往往只聚焦单一技术分支。本仓库�
 ## 6. 运行时、SDK 与 Agent 集成
 
 - [jaredpalmer/kev](https://github.com/jaredpalmer/kev) `运行时` `开源权重` — 开源决策模型本地 `/v1/systemone` 兼容推理服务端与训练栈。
+- [sqwishai/ippon](https://github.com/sqwishai/ippon) `运行时` `macOS` `MCP` — 面向 Apple Silicon 的本地决策模型推理引擎（M5 Pro 上 100-token 文本最快 15 ms、10 秒音频 39 ms、1 MP 图片 249 ms），内置 MCP 服务并支持接入 Claude Code、Codex、Cursor、Pi 与 Hermes。
 - [JevAgentHarness/JevAgentHarness](https://github.com/JevAgentHarness/JevAgentHarness) `调度框架` `基准` — 开源智能体调度框架、DecisionGym 环境与 `AgentDecision-0.8B/4B` 模型，支持基于置信度阈值的决策模型与 LLM 协同控制。
 - [Shanghua-Gao/RSI-Jev](https://github.com/Shanghua-Gao/RSI-Jev) `RSI` `训练循环` — 由自主 AI 研究智能体驱动的递归自我改进（RSI）开源训练与实验闭环，持续迭代开源 System One 决策模型并公开成败实验记录。
 - [jkrup/jeveryword](https://github.com/jkrup/jeveryword) `工具库` `信息抽取` — 基于 TypeSafe Jev 构建的 JS/Node.js 库与 Agent 技能，实现零幻觉逐字字段抽取、PII 敏感信息检测与带字符偏移及置信度的精确引用。
+- [mizchi/jev-lint](https://github.com/mizchi/jev-lint) `代码检查` `CI` — 结合 `ast-grep` 与 Jev 校准概率的语义级代码检查器，捕获语法解析器无法发现的命名、注释与逻辑文字问题（支持 TypeSafe 与 OpenRouter API）。
 - [vLLM-SR Playground](https://app.vllm-sr.ai/playground?tab=one) `路由器` `在线体验` — vLLM Semantic Router 交互式平台，支持在线体验 Mobius-1 等 System One 决策模型在多模型路由中的表现。
 - [decisionmodels.io](https://decisionmodels.io) `运行时` `API` — 统一 `/v1/systemone` 路由 API 与本地开源模型运行器 `dm-local`。
 - [cobanov/awesome-jev](https://github.com/cobanov/awesome-jev) `集成` — 汇集将类型化决策模型接入 LangChain、Pydantic AI、LiteLLM、Composio、Effect、BAML 与 browser-use 的 SDK 与中间件。
@@ -229,9 +234,10 @@ GitHub 上现有的决策类列表往往只聚焦单一技术分支。本仓库�
 | 应用场景 | 主力范式 | 典型架构与参考入口 |
 |---|---|---|
 | **Agent 安全护栏与工具门控** | System One | 在执行敏感工具调用前，以影子模式或同步门控调用 `Noul` / `Choice` 检查提示注入与合规策略（见 [awesome-decision-models](https://github.com/AnotiaWang/awesome-decision-models)、[awesome-jev](https://github.com/cobanov/awesome-jev)）。 |
-| **意图分发与模型路由** | System One + Bandits | 基于校准难度与置信度，实现毫秒级请求分类与大小模型动态路由。 |
+| **意图分发与模型路由** | System One + Bandits | 基于校准难度与置信度，实现毫秒级请求分类与大小模型动态路由（见 [SonicDecision](https://github.com/agentex-ai/SonicDecision)、[vLLM-SR](https://app.vllm-sr.ai/playground?tab=one)）。 |
 | **量表打分与轨迹评估** | System One / LLM | 用确定性校准 `Score` 原语替代冗长的 LLM-as-a-Judge 文本生成，大幅降本提速。 |
 | **精确文本抽取与 PII 检测** | System One | 基于词索引选择实现零幻觉逐字引用、字段抽取与 PII 识别，直接返回字符偏移与置信度（见 [jkrup/jeveryword](https://github.com/jkrup/jeveryword)、[Nullspan](https://arxiv.org/abs/2612.12539)）。 |
+| **语义代码检查与审计** | System One | 结合 AST 选择器与校准概率决策，在本地开发与 CI 中自动检查命名、注释与代码逻辑一致性（见 [mizchi/jev-lint](https://github.com/mizchi/jev-lint)）。 |
 | **金融交易与预测市场** | LLM + 定量决策 | 多智能体市场分析、定价预测与自动化执行（[LLMQuant/awesome-trading-agents](https://github.com/LLMQuant/awesome-trading-agents)、[Awesome-Economic-World-Models](https://github.com/FreedomIntelligence/Awesome-Economic-World-Models)）。 |
 | **自动驾驶与机器人控制** | 序贯 RL / VLA | 端到端轨迹规划、安全 RL 与视觉-语言-动作控制（[awesome-end-to-end-autonomous-driving](https://github.com/opendilab/awesome-end-to-end-autonomous-driving)、[awesome-vision-language-action](https://github.com/ai4s-research/awesome-vision-language-action)）。 |
 | **供应链优化与合规规则** | OR / DFL / DMN | 运筹排程、因果增益投放与可审计企业决策表（[Awesome-DFL-papers](https://github.com/FinJun/Awesome-DFL-papers)、[Awesome-Decision-Automation-Platform](https://github.com/ishandutta2007/Awesome-Decision-Automation-Platform)）。 |

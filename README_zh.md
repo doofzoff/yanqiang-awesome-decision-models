@@ -77,6 +77,7 @@ GitHub 上现有的决策类列表往往只聚焦单一技术分支。本仓库�
 | **Nullspan** | `开源权重` `论文` | 双引擎编码器框架，零输出 Token 完成单次前向抽取、校准拒答及树隔离 8K 类型化决策。 | [arXiv:2612.12539](https://arxiv.org/abs/2612.12539) |
 | **SenseNova-Decision (4B)** | `开源权重` `多模态` | 商汤开源的 4B 轻量多模态决策与定位模型，支持文本、图像与视频单步非自回归输出结构化分类、检测框与时间定位。 | [OpenSenseNova/SenseNova-Decision](https://github.com/OpenSenseNova/SenseNova-Decision) |
 | **vLLM-SR Mobius-1** | `开源权重` `在线体验` | vLLM Semantic Router 推出的开源基础决策模型系列，单次前向处理文本、图像与 PDF，面向 Mixture-of-Models 路由、槽位决策与校准评分。 | [vLLM-SR Playground](https://app.vllm-sr.ai/playground?tab=one) |
+| **RSI-Jev** | `开源权重` `RSI` | 由 Shanghua Gao 发起的递归自我改进（RSI）开源研究项目：由自主 AI 智能体提出假设、预注册预测并自动迭代训练多模态 System One 决策模型，支持按 Transformer 层深度动态调节推理算力。 | [Shanghua-Gao/RSI-Jev](https://github.com/Shanghua-Gao/RSI-Jev) |
 | **Cloudflare Clef / Clef-flash** | `开源权重` `Workers AI` | 基于 27B 架构的多模态决策模型，支持文本、JSON、图像与视频输入，兼容 Jev API 协议。 | [Cloudflare](https://www.cloudflare.com) |
 | **OpenAI Decisions API** | `托管 API` | 原生 `/openai/v1/decisions` 接口，面向条件校验、Agent 动作路由及文本/图像量表评分，返回结构化概率。 | [OpenAI](https://openai.com) |
 | **Gemini Decisions (1 & 2)** | `托管 API` | Google 多模态决策接口，支持文本、PDF、音频、图像与视频输入，在毫秒级返回置信度分数与离散选择。 | [Google AI](https://blog.google) |
@@ -213,6 +214,7 @@ GitHub 上现有的决策类列表往往只聚焦单一技术分支。本仓库�
 
 - [jaredpalmer/kev](https://github.com/jaredpalmer/kev) `运行时` `开源权重` — 开源决策模型本地 `/v1/systemone` 兼容推理服务端与训练栈。
 - [JevAgentHarness/JevAgentHarness](https://github.com/JevAgentHarness/JevAgentHarness) `调度框架` `基准` — 开源智能体调度框架、DecisionGym 环境与 `AgentDecision-0.8B/4B` 模型，支持基于置信度阈值的决策模型与 LLM 协同控制。
+- [Shanghua-Gao/RSI-Jev](https://github.com/Shanghua-Gao/RSI-Jev) `RSI` `训练循环` — 由自主 AI 研究智能体驱动的递归自我改进（RSI）开源训练与实验闭环，持续迭代开源 System One 决策模型并公开成败实验记录。
 - [jkrup/jeveryword](https://github.com/jkrup/jeveryword) `工具库` `信息抽取` — 基于 TypeSafe Jev 构建的 JS/Node.js 库与 Agent 技能，实现零幻觉逐字字段抽取、PII 敏感信息检测与带字符偏移及置信度的精确引用。
 - [vLLM-SR Playground](https://app.vllm-sr.ai/playground?tab=one) `路由器` `在线体验` — vLLM Semantic Router 交互式平台，支持在线体验 Mobius-1 等 System One 决策模型在多模型路由中的表现。
 - [decisionmodels.io](https://decisionmodels.io) `运行时` `API` — 统一 `/v1/systemone` 路由 API 与本地开源模型运行器 `dm-local`。
@@ -297,7 +299,7 @@ GitHub 上现有的决策类列表往往只聚焦单一技术分支。本仓库�
 #### 智能体控制、记忆系统与具身导航
 - **2026.12** — *JevAgent: Bringing Decision Models into Agent Systems* — Tao Zhang et al. [`论文`](https://arxiv.org/abs/2612.26255) [`HF`](https://huggingface.co/papers/2612.26255) — 将视觉-语言模型的词表头替换为线性决策头，经监督适配与强化学习微调后单次前向选择下一步动作，在 BALROG 与 AndroidControl 等交互与移动端 GUI 基准上实现低延迟与高步级准确率。
 - **2026.12** — *Action Decision Models for Computer Use* — Zixian Ma et al. [`论文`](https://arxiv.org/abs/2612.11711) — 让 Teacher 提前观察候选动作的未来轨迹并将前瞻决策能力蒸馏给仅看当前状态的 Student；仅需复用 Actor 隐藏层表征的 4M 参数决策头即可匹敌独立 4B 决策模型，且同一决策模型统一支持 Test-Time Scaling、DPO 与 Online RL。
-- **2026.11** — *Think Once, Act Fast: Cost-Effective Recursive Self-Improvement for Decision Model Harness* [`论文`](https://arxiv.org/abs/2611.22432) — 将低延迟 Jev 动作选择与异步 System-2 LLM 结合，构建低成本递归自改进 Agent 调度框架。
+- **2026.11** — *Think Once, Act Fast: Cost-Effective Recursive Self-Improvement for Decision Model Harness* — Siqi Lai, Haitao Li & Hao Liu [`论文`](https://arxiv.org/abs/2611.22432) — 将低延迟 Jev 动作选择与异步 System-2 LLM 结合，构建低成本递归自改进 Agent 调度框架。
 - **2026.11** — *System 1 Agents: A Method for Local, Reliable and Fast Agentic AI* [`论文`](https://arxiv.org/abs/2611.21053) — 将工具 Schema 与请求编译为多选决策查询，由单次前向决策模型驱动免文本生成的本地智能体。
 - **2026.11** — *AgenticJevNav: Agentic Object Search and Navigation via Event-Driven Verification* [`论文`](https://arxiv.org/abs/2611.19912) — 将目标导向规划与 Jev 事件触发校验结合，用于稳健的机器人目标搜索与导航。
 - **2026.10** — *JevAgentHarness: Benchmarking, Deploying and Training Decision Models That Share Control with LLMs* — Kunlun Zhu et al. (UIUC / Princeton / Google) [`论文`](https://arxiv.org/abs/2610.21412) [`代码`](https://github.com/JevAgentHarness/JevAgentHarness) — 提出 **AgentDecisionBench** 与 **DecisionGym**，构建基于轨迹拟合置信度阈值的决策模型/LLM 协同控制框架，并基于智能体真实错误状态训练开源模型（`AgentDecision-0.8B/4B`）。
